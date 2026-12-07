@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>novatars</title>
+<style>
+  :root { --ink: #111; --paper: #f6f3ec; --line: #111; --muted: #6b6660; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); }
+  header { padding: 32px 32px 8px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 34px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); }
+  main { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 32px; padding: 16px 32px 48px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .panel { position: sticky; top: 16px; align-self: start; border: 2.5px solid var(--line); border-radius: 18px; background: #fff; padding: 20px; box-shadow: 5px 5px 0 var(--line); }
+  #big { aspect-ratio: 1; width: 100%; }
+  #big svg { width: 100%; height: 100%; display: block; }
+  label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: block; margin: 14px 0 4px; }
+  input, select, button { font: inherit; color: inherit; border: 2px solid var(--line); border-radius: 10px; background: #fff; padding: 7px 10px; }
+  input[type=text] { width: 100%; }
+  button { cursor: pointer; font-weight: 600; }
+  button:hover { background: var(--ink); color: #fff; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .layers { display: grid; grid-template-columns: 1fr auto auto auto; gap: 4px 6px; align-items: center; font-size: 14px; }
+  .layers button { padding: 1px 9px; border-radius: 8px; }
+  .layers output { min-width: 3.5em; text-align: center; font-variant-numeric: tabular-nums; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--paper); padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 14px; }
+  .grid button { padding: 0; border: none; background: none; aspect-ratio: 1; border-radius: 50%; transition: transform .12s; }
+  .grid button:hover { transform: scale(1.08); background: none; }
+  .grid svg { width: 100%; height: 100%; display: block; }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  .stat { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>novatars</h1>
+  <p>Random mix-and-match avatars. <span id="count"></span></p>
+</header>
+<main>
+  <section class="panel">
+    <div id="big"></div>
+    <div class="row" style="margin-top:14px">
+      <button id="random">New random avatar</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <select id="bg" aria-label="Background">
+        <option value="random">Random background</option>
+        <option value="">No background</option>
+      </select>
+      <select id="shape" aria-label="Shape">
+        <option>circle</option><option>square</option><option>none</option>
+      </select>
+      <select id="facing" aria-label="Facing">
+        <option value="right">Facing right</option><option value="left">Facing left</option>
+      </select>
+    </div>
+    <label>Parts</label>
+    <div class="layers" id="layers"></div>
+    <label>Avatar code</label>
+    <code id="code"></code>
+    <div class="row" style="margin-top:14px">
+      <button id="download">Download SVG</button>
+      <button id="reset">Reset parts</button>
+    </div>
+  </section>
+  <section>
+    <div class="toolbar">
+      <button id="shuffle">Shuffle</button>
+      <span class="stat">Click any avatar to edit it.</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+<script type="module">
+  import { genome, render, encode, combinations, minVariant, LAYERS, PARTS } from '../src/index.js';
+
+  const $ = (id) => document.getElementById(id);
+  const state = { pinned: {} };
+  $('count').textContent = `${combinations().toLocaleString()} part combinations.`;
+
+  const opts = () => ({
+    background: $('bg').value || null,
+    shape: $('shape').value,
+    facing: $('facing').value,
+  });
+
+  function draw() {
+    // keep the current avatar's seed so changing options or parts doesn't reroll it
+    const g = genome({ ...opts(), seed: state.seed, parts: state.pinned });
+    state.g = g;
+    state.seed = g.seed;
+    state.svg = render(g, { title: 'Avatar' });
+    $('big').innerHTML = state.svg;
+    $('code').textContent = encode(g);
+    $('layers').innerHTML = '';
+    for (const l of LAYERS) {
+      const n = PARTS[l].length;
+      const name = document.createElement('span');
+      name.textContent = l + (state.pinned[l] !== undefined ? ' •' : '');
+      const prev = Object.assign(document.createElement('button'), { textContent: '‹', title: `previous ${l}` });
+      const out = Object.assign(document.createElement('output'), { textContent: PARTS[l][g[l]] ? `${g[l]}/${n - 1}` : 'none' });
+      const next = Object.assign(document.createElement('button'), { textContent: '›', title: `next ${l}` });
+      // optional layers cycle through 0 (none); always-drawn ones through 1..n-1
+      const lo = minVariant(l), span = n - lo;
+      prev.onclick = () => { state.pinned[l] = lo + ((g[l] - lo - 1 + span) % span); draw(); };
+      next.onclick = () => { state.pinned[l] = lo + ((g[l] - lo + 1) % span); draw(); };
+      $('layers').append(name, prev, out, next);
+    }
+  }
+
+  function shuffle() {
+    $('grid').innerHTML = '';
+    for (let i = 0; i < 48; i++) {
+      const g = genome({ ...opts(), facing: 'random' });
+      const b = document.createElement('button');
+      b.title = encode(g);
+      b.innerHTML = render(g);
+      b.onclick = () => { state.seed = g.seed; state.pinned = {}; $('facing').value = g.facing; draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      $('grid').append(b);
+    }
+  }
+
+  $('random').onclick = () => { state.seed = undefined; state.pinned = {}; draw(); };
+  for (const id of ['bg', 'shape']) $(id).onchange = () => { draw(); shuffle(); };
+  $('facing').onchange = draw; // the grid always mixes both sides
+  $('shuffle').onclick = shuffle;
+  $('reset').onclick = () => { state.pinned = {}; draw(); };
+  $('download').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([state.svg], { type: 'image/svg+xml' }));
+    a.download = `novatars-${encode(state.g)}.svg`;
+    a.click();
+  };
+  draw();
+  shuffle();
+</script>
+</body>
+</html>
