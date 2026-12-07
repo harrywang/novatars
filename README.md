@@ -6,9 +6,9 @@
 
 Random mix-and-match SVG avatars in the black-and-white "notion" style. Every call stacks a random outfit, face, eyes, mouth, hair and extras into a new head-and-shoulders avatar, in Node or the browser, with zero dependencies. Artwork by [DrawKit](https://www.drawkit.com) (CC BY 4.0, see [Credits](#credits-and-licence)).
 
-- **No dependencies.** `npm install novatars` adds exactly one package. The library uses no Node APIs, so the same code runs in the browser; the CLI uses only Node's built-in modules.
-- **Small.** About a 70 kB download (223 kB unpacked). The browser code is 62 kB gzipped, almost all of it the drawings themselves. An avatar SVG is about 10 kB.
-- **Fast.** About 22 µs per avatar, roughly 45,000 a second on one core (Apple M5, Node 24; run `npm run bench`). No canvas, DOM or images: it only joins strings. The CLI writes 1,000 avatar files in about 0.1 s.
+- **No dependencies.** One package; runs in Node and the browser.
+- **Small.** 70 kB download; each avatar is about 10 kB of SVG.
+- **Fast.** About 45,000 avatars a second (`npm run bench`).
 
 ## Install
 
