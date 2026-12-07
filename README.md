@@ -1,8 +1,21 @@
 # Novatars
 
+[![npm](https://img.shields.io/npm/v/novatars)](https://www.npmjs.com/package/novatars) [![licence: MIT](https://img.shields.io/npm/l/novatars)](LICENSE) ![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+
 ![50 random novatars avatars](docs/cover.svg)
 
 Random mix-and-match SVG avatars in the black-and-white "notion" style. Every call stacks a random outfit, face, eyes, mouth, hair and extras into a new head-and-shoulders avatar, in Node or the browser, with zero dependencies. Artwork by [DrawKit](https://www.drawkit.com) (CC BY 4.0, see [Credits](#credits-and-licence)).
+
+## Install
+
+Published on npm as [`novatars`](https://www.npmjs.com/package/novatars). Node 18+ or any modern browser (ES modules).
+
+```sh
+npm install novatars
+npx novatars > me.svg     # or try the CLI without installing
+```
+
+## Usage
 
 ```js
 import { createAvatar } from 'novatars';
