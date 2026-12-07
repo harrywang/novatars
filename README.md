@@ -1,5 +1,7 @@
 # novatars
 
+![50 random novatars avatars](docs/cover.svg)
+
 Random mix-and-match SVG avatars in the black-and-white "notion" style. Every call stacks a random outfit, face, eyes, mouth, hair and extras into a new head-and-shoulders avatar, in Node or the browser, with zero dependencies. Artwork by [DrawKit](https://www.drawkit.com) (CC BY 4.0, see [Credits](#credits-and-licence)).
 
 ```js
