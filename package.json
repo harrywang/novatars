@@ -1,6 +1,6 @@
 {
   "name": "novatars",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Random mix-and-match SVG avatars in the black-and-white notion style (art by DrawKit, CC BY 4.0).",
   "type": "module",
   "main": "./src/index.js",
