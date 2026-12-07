@@ -1,4 +1,4 @@
-# novatars
+# Novatars
 
 ![50 random novatars avatars](docs/cover.svg)
 
