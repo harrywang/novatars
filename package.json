@@ -24,7 +24,8 @@
     "test": "node --test",
     "demo": "node scripts/serve.mjs",
     "prepublishOnly": "npm run build && npm test",
-    "art": "node scripts/import-drawkit.mjs"
+    "art": "node scripts/import-drawkit.mjs",
+    "bench": "node scripts/bench.mjs"
   },
   "keywords": [
     "avatar",
