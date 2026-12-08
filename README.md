@@ -6,7 +6,7 @@
 
 **[Try it in your browser →](https://harrywang.github.io/novatars/)**
 
-Random Notion-style SVG avatars: black-and-white and mix-and-match. Every call stacks a random outfit, face, eyes, mouth, hair and extras into a new head-and-shoulders avatar, in Node or the browser, with zero dependencies. Artwork by [DrawKit](https://www.drawkit.com) (CC BY 4.0, see [Credits](#credits-and-licence)).
+Random Notion-style SVG avatars: black-and-white and mix-and-match. Every call stacks a random outfit, face, eyes, mouth, hair and extras into a new head-and-shoulders avatar, in Node or the browser, with zero dependencies. Artwork by [DrawKit](https://www.drawkit.com) (CC BY 4.0, see [Credits](#credits-and-licence)), plus a few parts of [our own](#our-own-art) (CC0).
 
 - **No dependencies.** One package; runs in Node and the browser.
 - **Small.** 70 kB download; each avatar is about 10 kB of SVG.
@@ -50,7 +50,7 @@ The code holds the parts and which way the face looks. Background colour and sha
 
 ## How it works
 
-The artwork is DrawKit's [Notion Avatar Creator](https://www.figma.com/community/file/1159777445438667306/notion-avatar-creator-free-drawkit). It lives in `art/`, one folder per layer, with one SVG per variant:
+The artwork is DrawKit's [Notion Avatar Creator](https://www.figma.com/community/file/1159777445438667306/notion-avatar-creator-free-drawkit), plus a few parts we drew in the same style ([our own art](#our-own-art)). It lives in `art/`, one folder per layer, with one SVG per variant:
 
 | layer | variants |
 |---|---|
@@ -65,7 +65,7 @@ The artwork is DrawKit's [Notion Avatar Creator](https://www.figma.com/community
 
 Parts are numbered from 1, like their files (`hair-1.svg` is hair 1). The last four layers are optional, and their count includes "none" (variant 0): bald, no beard or moustache, no glasses, no accessory.
 
-A few rules keep the mix believable: the cap never sits on hair that would poke through it (quiffs and buns), beards and moustaches are rare (not banned) with long and feminine hairstyles, and the respirator and visor are drawn at 0.4× the weight of an everyday part. These live in `art/meta.json`.
+A few rules keep the mix believable: the cap never sits on hair that would poke through it (quiffs, buns and the mohawk), beards and moustaches are rare (not banned) with long and feminine hairstyles, and the respirator and visor are drawn at 0.4× the weight of an everyday part. These live in `art/meta.json`.
 
 The algorithm:
 
@@ -131,6 +131,19 @@ npm run demo                # http://localhost:5173/demo/ — playground with pe
 Draw on the art's 306 × 306 grid and save the part as `art-extra/<layer>/<layer>-<n>.svg`, wrapped the way `art/` files are (a nested `<svg width="1080" height="1080" viewBox="0 0 306 306">`). `scripts/import-drawkit.mjs` appends `art-extra/` parts after DrawKit's, so they survive a re-import; you can also copy one straight into `art/<layer>/` with the next number. Files are numbered from 1; "none" has no file. Then run `npm run build`; it fails loudly if the numbers have a gap.
 
 Avatar codes stay valid when you add variants at the end; never remove or reorder parts. Avatars made from a `seed` can change, so a release that adds parts bumps the minor version (0.1 → 0.2) and says so in its notes.
+
+## Our own art
+
+![The triangle earring and the mohawk on six avatars](docs/own-parts.svg)
+
+Most parts are DrawKit's. A few are drawn for novatars in the same style, and we add more over time:
+
+| part | what | since |
+|---|---|---|
+| accessories 7 | triangle drop earring | 0.2.0 |
+| hair 33 | spiky mohawk (the cap is never drawn over it) | 0.2.0 |
+
+They live in `art-extra/`, so a re-import of DrawKit's art keeps them, and they are [CC0](https://creativecommons.org/publicdomain/zero/1.0/): use them however you like, no credit needed. Each new part is checked against all the existing ones (every face, hairstyle, pair of glasses and beard, facing both ways) before it is added. New parts are only ever appended, so saved avatar codes never change; see [Keep an avatar forever](#keep-an-avatar-forever).
 
 ## Credits and licence
 

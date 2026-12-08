@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * Builds the README cover: 50 avatars from fixed seeds in a 10 x 5 grid.
+ * Builds the README images: the cover (50 avatars from fixed seeds in a 10 x 5 grid) and
+ * a strip showing the parts novatars drew itself.
  *
- *   node scripts/cover.mjs     # writes docs/cover.svg
+ *   node scripts/cover.mjs     # writes docs/cover.svg and docs/own-parts.svg
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,3 +26,13 @@ const doc = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, doc);
 console.log(`wrote ${path.relative(ROOT, OUT)} (${(doc.length / 1024).toFixed(0)} KB)`);
+
+// docs/own-parts.svg: the parts novatars drew itself (art-extra/), three avatars each
+const OWN = [{ accessories: 7 }, { hair: 33 }];
+const own = OWN.flatMap((parts, p) => [0, 1, 2].map((k) => createAvatar({ seed: `own-${p}-${k}`, facing: k === 1 ? 'left' : 'right', background: '#FFF3E0', parts })));
+const OW = own.length * (CELL + GAP) + GAP, OH = CELL + 2 * GAP;
+const ownDoc = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${OW} ${OH}" width="${OW}" height="${OH}"><rect width="${OW}" height="${OH}" rx="16" fill="#fff"/>${own
+  .map((svg, i) => svg.replace('<svg ', `<svg x="${GAP + i * (CELL + GAP)}" y="${GAP}" width="${CELL}" height="${CELL}" `))
+  .join('')}</svg>\n`;
+fs.writeFileSync(path.join(ROOT, 'docs', 'own-parts.svg'), ownDoc);
+console.log(`wrote docs/own-parts.svg (${(ownDoc.length / 1024).toFixed(0)} KB)`);
