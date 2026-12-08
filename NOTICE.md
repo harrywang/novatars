@@ -14,7 +14,17 @@ Changes made for novatars (by `scripts/import-drawkit.mjs`):
 - the original single "accessories" group is split into three layers (beard and moustache,
   glasses, other accessories), and the files are renumbered from 1 per layer.
 
-The artwork is not covered by the novatars MIT licence. If you redistribute it, keep this credit
+### novatars' own parts
+
+`art-extra/` holds parts drawn for novatars in the same style, appended after DrawKit's
+(`scripts/import-drawkit.mjs` keeps them on every re-import). They are not DrawKit's work and
+are dedicated to the public domain under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): use them for anything, no credit needed.
+
+- `accessories-7`: triangle drop earring (`art-extra/accessories/accessories-1.svg`).
+- `hair-33`: spiky mohawk (`art-extra/hair/hair-1.svg`).
+
+The DrawKit artwork is not covered by the novatars MIT licence. If you redistribute it, keep this credit
 and the link to CC BY 4.0.
 
 ## Code

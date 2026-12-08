@@ -96,7 +96,7 @@ export default function App() {
         <header className="space-y-3">
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Novatars</h1>
           <p className="text-muted-foreground">
-            Random black-and-white SVG avatars from a tiny, dependency-free npm package. Click a face to download it or
+            Random Notion-style SVG avatars from a tiny, dependency-free npm package. Click a face to download it or
             get its code.
           </p>
         </header>

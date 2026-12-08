@@ -58,7 +58,7 @@ for (const [layer, svgs] of out) {
   console.log(`${layer}: ${svgs.length}`);
 }
 
-// which parts clash: the cap is the only hat; quiffs and buns poke through it;
+// which parts clash: the cap is the only hat; quiffs, buns and the mohawk (hair 33) poke through it;
 // long and feminine styles rarely get a beard (see fitHats / fitStyle in src/index.js)
-const meta = { headgear: { accessories: [1] }, tallHair: [4, 10, 11, 24, 32], rareBeard: [3, 6, 9, 11, 13, 19, 20, 21, 27, 28, 29, 30, 31, 32], rare: { glasses: [4], accessories: [4] } };
+const meta = { headgear: { accessories: [1] }, tallHair: [4, 10, 11, 24, 32, 33], rareBeard: [3, 6, 9, 11, 13, 19, 20, 21, 27, 28, 29, 30, 31, 32], rare: { glasses: [4], accessories: [4] } };
 fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta) + '\n');
