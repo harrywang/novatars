@@ -9,7 +9,7 @@
     "./parts": "./src/parts.js"
   },
   "bin": {
-    "novatars": "./bin/novatars.js"
+    "novatars": "bin/novatars.js"
   },
   "files": [
     "src",
